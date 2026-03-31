@@ -1,8 +1,12 @@
-name: GitCode同步到GitHub
-# 触发规则：手动触发 + GitCode Webhook秒级触发
+name: GitCode同步到GitHub（Webhook适配版）
+# 触发规则：手动触发 + GitCode Webhook秒级触发（无自定义请求头/体）
 on:
-  workflow_dispatch:  # 允许手动点一下同步
-  repository_dispatch: # 接收GitCode的实时触发
+  workflow_dispatch:  # 手动触发
+  push:  # 接收GitCode Webhook的原生Push事件（无需自定义请求体）
+    branches:
+      - '*'  # 监听所有分支
+    tags:
+      - '*'  # 监听所有Tag
 
 jobs:
   sync:
@@ -11,7 +15,6 @@ jobs:
       - name: 全量同步分支+Tag
         uses: wearerequired/git-mirror-action@v1
         env:
-          # 自动调用你存的密钥，无需修改
           SOURCE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
           DEST_TOKEN: ${{ secrets.GH_TOKEN }}
         with:
