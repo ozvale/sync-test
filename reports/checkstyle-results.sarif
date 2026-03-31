@@ -1,0 +1,97 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Checkstyle",
+          "version": "8.45.1",
+          "informationUri": "https://checkstyle.org",
+          "rules": [
+            {
+              "id": "com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck",
+              "shortDescription": {
+                "text": "NewlineAtEndOfFile"
+              }
+            },
+            {
+              "id": "com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck",
+              "shortDescription": {
+                "text": "javadoc.SummaryJavadoc"
+              }
+            },
+            {
+              "id": "com.puppycrawl.tools.checkstyle.checks.javadoc.MissingJavadocMethodCheck",
+              "shortDescription": {
+                "text": "javadoc.MissingJavadocMethod"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck",
+          "level": "warning",
+          "message": {
+            "text": "文件的预期行结尾为LF（\\n），但检测到CRLF（\\r\\n）。"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/openlibing/codecheck/OpenlibingCodecheckApplication.java"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck",
+          "level": "warning",
+          "message": {
+            "text": "Javadoc的第一句缺少一个结束时期。"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/openlibing/codecheck/OpenlibingCodecheckApplication.java"
+                },
+                "region": {
+                  "startLine": 18,
+                  "startColumn": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "com.puppycrawl.tools.checkstyle.checks.javadoc.MissingJavadocMethodCheck",
+          "level": "warning",
+          "message": {
+            "text": "缺少 Javadoc 。"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/com/openlibing/codecheck/OpenlibingCodecheckApplication.java"
+                },
+                "region": {
+                  "startLine": 36,
+                  "startColumn": 5
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
