@@ -1,0 +1,23 @@
+name: GitCode同步到GitHub
+# 触发规则：手动触发 + GitCode Webhook秒级触发
+on:
+  workflow_dispatch:  # 允许手动点一下同步
+  repository_dispatch: # 接收GitCode的实时触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 全量同步分支+Tag
+        uses: wearerequired/git-mirror-action@v1
+        env:
+          # 自动调用你存的密钥，无需修改
+          SOURCE_TOKEN: ${{ secrets.GITCODE_TOKEN }}
+          DEST_TOKEN: ${{ secrets.GH_TOKEN }}
+        with:
+          # ========== 只修改这2行！ ==========
+          # 1. 你的GitCode仓库HTTPS地址
+          source-repo: https://gitcode.com/ozvale/test.git
+          # 2. 你的GitHub仓库HTTPS地址
+          destination-repo: https://github.com/ozvale/sync-test.git
+          # ====================================
